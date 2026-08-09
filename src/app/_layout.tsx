@@ -1,10 +1,13 @@
-import { Stack } from "expo-router";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import { TaskProvider } from "@/context/TaskContext";
+import { Stack } from "expo-router";
 
 export default function RootLayout() {
   return (
-    <TaskProvider>
-      <Stack />
-    </TaskProvider>
+    <ErrorBoundary>
+      <TaskProvider>
+        <Stack />
+      </TaskProvider>
+    </ErrorBoundary>
   );
 }
